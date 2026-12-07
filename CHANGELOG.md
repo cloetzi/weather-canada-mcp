@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.2](https://github.com/cloetzi/weather-canada-mcp/compare/v0.3.1...v0.3.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#46](https://github.com/cloetzi/weather-canada-mcp/issues/46)) ([a8c3ef1](https://github.com/cloetzi/weather-canada-mcp/commit/a8c3ef1472f4843c6ad487671269832bdb71b210))
+* **deps:** update ruby:4.0.10-alpine3.24 docker digest to 9d34167 ([#43](https://github.com/cloetzi/weather-canada-mcp/issues/43)) ([6f5b3d8](https://github.com/cloetzi/weather-canada-mcp/commit/6f5b3d8dfccf04893caa23cf0ee1aa441ec71ce0))
+
 ## [0.3.1](https://github.com/cloetzi/weather-canada-mcp/compare/v0.3.0...v0.3.1) (2026-11-21)
 
 
