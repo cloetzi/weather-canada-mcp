@@ -119,6 +119,12 @@ module WeatherCanadaMCP
         rescue Sources::Error, BuildError, SystemCallError, SQLite3::Exception => e
           raise Unavailable, "the place-name database could not be built: #{e.message}"
         rescue StandardError => e # malformed CSV, text or ZIP: the class says enough, the message could quote the data
+          # rubyzip >= 3.8 validates entry sizes while streaming and raises Zip::EntrySizeError before our own
+          # check in #copy runs. Guard with defined? so this also loads under older rubyzip that lacks the class.
+          if defined?(Zip::EntrySizeError) && e.instance_of?(Zip::EntrySizeError)
+            raise Unavailable, "the place-name database could not be built: the CGN CSV is longer than its archive declares"
+          end
+
           raise Unavailable, "the place-name database could not be built: the NRCan data could not be read (#{e.class})"
         end
 
@@ -152,7 +158,8 @@ module WeatherCanadaMCP
         end
 
         # The archive comes from the network, so the CSV is held to the size its directory declares, which is itself
-        # capped, and to its checksum: rubyzip checks neither while streaming.
+        # capped, and to its checksum. rubyzip >= 3.8 also validates the size while streaming; we keep our own checks
+        # for the checksum and for older rubyzip versions.
         def inflate(archive, writer)
           entry = csv_entry(archive)
           entry.get_input_stream { |stream| copy(stream, writer, entry) }
