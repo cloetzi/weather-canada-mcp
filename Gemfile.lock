@@ -22,14 +22,14 @@ GEM
       io-event (~> 1.21)
     async-container (0.38.0)
       async (~> 2.44)
-    async-http (0.105.0)
+    async-http (0.107.0)
       async (>= 2.35.1)
       async-pool (~> 0.12)
       io-endpoint (~> 0.18)
-      io-stream (~> 0.14)
+      io-stream (~> 0.15)
       protocol-http (~> 0.72)
-      protocol-http1 (~> 0.41)
-      protocol-http2 (~> 0.28)
+      protocol-http1 (~> 0.43)
+      protocol-http2 (~> 0.29)
       protocol-url (~> 0.2)
     async-http-cache (0.4.6)
       async-http (~> 0.56)
@@ -73,9 +73,9 @@ GEM
     io-endpoint (0.19.0)
       openssl (>= 3.3.0)
     io-event (1.22.3)
-    io-stream (0.14.0)
+    io-stream (0.15.0)
       openssl (>= 3.3)
-    json (3.2.0)
+    json (3.3.2)
     json_schemer (2.5.0)
       bigdecimal
       hana (~> 1.3)
@@ -106,7 +106,7 @@ GEM
       racc (~> 1.4)
     nokogiri (1.19.7-x86_64-linux-musl)
       racc (~> 1.4)
-    openssl (4.0.2)
+    openssl (4.1.0)
     parallel (2.3.0)
     parser (3.3.14.0)
       ast (~> 2.4.1)
@@ -119,12 +119,12 @@ GEM
     prism (2.1.0-x86_64-darwin)
     prism (2.1.0-x86_64-linux-gnu)
     prism (2.1.0-x86_64-linux-musl)
-    protocol-hpack (1.5.1)
+    protocol-hpack (1.7.0)
     protocol-http (0.72.1)
-    protocol-http1 (0.41.1)
+    protocol-http1 (0.43.1)
       protocol-http (~> 0.68)
-    protocol-http2 (0.29.2)
-      protocol-hpack (~> 1.4)
+    protocol-http2 (0.30.0)
+      protocol-hpack (~> 1.7)
       protocol-http (~> 0.62)
     protocol-rack (0.23.0)
       console (~> 1.0)
@@ -201,7 +201,7 @@ CHECKSUMS
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
   async (2.46.0) sha256=34f984733dbf63a997376346451ec995e858cacc3105e86ccfeaf8877b4f490b
   async-container (0.38.0) sha256=71479d8551870d684e602f463d7b8368909c835a64e38b555e1821512ffffc88
-  async-http (0.105.0) sha256=55191969d5cf61be5fbc2e0aadd51d77085318ba192a5ff5e12e3aba0826906a
+  async-http (0.107.0) sha256=3513d2c0bc18114f16e58da08e36c70576748466cbf9ae2680682ff4c66a77cc
   async-http-cache (0.4.6) sha256=2038d1f093182f16b50b4db271c25085e3938da10bfcfc2904cadb0530fddfd6
   async-pool (0.12.0) sha256=5580493dc024bd704dab2ed0bf1307100722e49cbb825c7965f8501194f58506
   async-service (0.25.0) sha256=71d9d75c2898dddf6549150cecd57156453e5b61da69fa87f10a0c97becfb6d1
@@ -220,8 +220,8 @@ CHECKSUMS
   hana (1.3.7) sha256=5425db42d651fea08859811c29d20446f16af196308162894db208cac5ce9b0d
   io-endpoint (0.19.0) sha256=547aaefe9a78bc57fe25f9f7661b460395ebdfda506f70fdf4cc71d2ae5ca578
   io-event (1.22.3) sha256=1b12f144898bd36b689ee1e0898750fc04adf039188c7e24a05f21fa63cc6adb
-  io-stream (0.14.0) sha256=07d9b13ea2066ccbbc761fff8d69ad5a31e47561d31e02cc271f3ed9c1a8f1cd
-  json (3.2.0) sha256=4a4e222a9ee6ffb296ab3171b6b39d85fec83afc4e7b57eee17edf68c74aec87
+  io-stream (0.15.0) sha256=636c5394c09d76b19a4a5f62600cb375f899ade3d20bef5310b418173d7f9a70
+  json (3.3.2) sha256=c0bb984ea82012f44b89384d10769b0898030c1068acc5f1cd1b4f2d7ff17759
   json_schemer (2.5.0) sha256=2f01fb4cce721a4e08dd068fc2030cffd0702a7f333f1ea2be6e8991f00ae396
   language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
@@ -236,7 +236,7 @@ CHECKSUMS
   nokogiri (1.19.7-x86_64-darwin) sha256=508e81e8c5f84aaa240dce981bf1c43faae60808726f0ce7024ee92effc5cafe
   nokogiri (1.19.7-x86_64-linux-gnu) sha256=25865ccb462f714e712fdf8906fde07849cb6704a808e3d629d75baa5af5dd3b
   nokogiri (1.19.7-x86_64-linux-musl) sha256=464d1f3dfb0d53cf54c0c6a7e23e8e91cf68ec3cafc2b27dc4a7682f2d9bf546
-  openssl (4.0.2) sha256=1037ad2868ae58df9ad917891c0c0f9815a1172f6846d4bcdd508e4c2ee747c2
+  openssl (4.1.0) sha256=b5e2d34361ff57a5d8d66ca998da106c07810af57c95b840a470edd65bf2f207
   parallel (2.3.0) sha256=f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f
   parser (3.3.14.0) sha256=62f8f76af7b919425ee2d811880e9dcb8011ab40bfd59970dfb583141697e58f
   prism (2.1.0-aarch64-linux-gnu) sha256=808dddc72def68e1a0463689414c97e0ba211938eddbab05387a4844aa2b3ec2
@@ -247,10 +247,10 @@ CHECKSUMS
   prism (2.1.0-x86_64-darwin) sha256=6c645d8e6afc742956c7518220ce5106367727c4d9980ac9ab386d55004ddab4
   prism (2.1.0-x86_64-linux-gnu) sha256=b2b647afce09551e650b8bb3e2fc91d7d73d392a09534ca307ec0d619c33bfd4
   prism (2.1.0-x86_64-linux-musl) sha256=249f45981726923e259b927902246219fa25ad10a76f43849c9aee1a3d3ec5b8
-  protocol-hpack (1.5.1) sha256=6feca238b8078da1cd295677d6f306c6001af92d75fe0643d33e6956cbc3ad91
+  protocol-hpack (1.7.0) sha256=38f992e6513134d347a7212d9a990634eb5b334dde33f39347bf6902b17f5852
   protocol-http (0.72.1) sha256=5b0d718fb5d45ebc2690bf204977bb62d6550773e55c417ee9aa61be032876f3
-  protocol-http1 (0.41.1) sha256=c2b210648f9e50f0548518568c819b58ff153e7fab0ad375dad36fac09640f2a
-  protocol-http2 (0.29.2) sha256=c59ddde2471d48b9515903e858a1e3ac6a8620fc471c6245191a893f30cca8e6
+  protocol-http1 (0.43.1) sha256=d170c2d66ad4dc738362a7dd7f7b9c47daf80af35360596a9fe40c1e1af9803b
+  protocol-http2 (0.30.0) sha256=4f55a1bc1c3999e405e99891e5ac144dfff8131252e85be694f3337d3d8fdb9b
   protocol-rack (0.23.0) sha256=63eec3341b20565b3dd155345fd1426ecbbed322cdc8a6accc993905388c03d7
   protocol-url (0.19.0) sha256=3f6b9f6aa742a259a0b3610fbbd9685dcd9506adf6734f428ff96259faabfb21
   racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
