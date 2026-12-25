@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.3](https://github.com/cloetzi/weather-canada-mcp/compare/v0.3.2...v0.3.3) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#52](https://github.com/cloetzi/weather-canada-mcp/issues/52)) ([e8fe2dd](https://github.com/cloetzi/weather-canada-mcp/commit/e8fe2dd4544a92b48435fee3caa5ec86f76f99a7))
+* handle Zip::EntrySizeError from rubyzip &gt;= 3.8 ([#55](https://github.com/cloetzi/weather-canada-mcp/issues/55)) ([9ca0b85](https://github.com/cloetzi/weather-canada-mcp/commit/9ca0b8593ffbf2081f7104758a8befa7040398cf))
+
 ## [0.3.2](https://github.com/cloetzi/weather-canada-mcp/compare/v0.3.1...v0.3.2) (2026-12-07)
 
 
