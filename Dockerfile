@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Base images are pinned by digest; Renovate keeps tag and digest current.
-FROM ruby:4.0.10-alpine3.24@sha256:9d3416708d4f434a62bf265a865deab75d376cc1d260c71651c9fb8708dbb2e7 AS build
+FROM ruby:4.1.0-alpine3.24@sha256:cca515f22ca9f8ca59a9b628da72b655a61d410508b852bad93496cde9800d4e AS build
 
 RUN apk add --no-cache build-base openssl-dev yaml-dev
 
@@ -28,7 +28,7 @@ COPY lib lib
 ENV WEATHER_MCP_GAZETTEER_PATH=/app/data/gazetteer.sqlite3
 RUN bin/weather-canada-mcp gazetteer update
 
-FROM ruby:4.0.10-alpine3.24@sha256:9d3416708d4f434a62bf265a865deab75d376cc1d260c71651c9fb8708dbb2e7
+FROM ruby:4.1.0-alpine3.24@sha256:cca515f22ca9f8ca59a9b628da72b655a61d410508b852bad93496cde9800d4e
 
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="weather-canada-mcp" \
