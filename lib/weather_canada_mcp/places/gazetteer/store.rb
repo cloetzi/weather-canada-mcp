@@ -125,6 +125,11 @@ module WeatherCanadaMCP
             raise Unavailable, "the place-name database could not be built: the CGN CSV is longer than its archive declares"
           end
 
+          # rubyzip >= 3.10 validates checksums while streaming too, before our own check in #copy runs.
+          if defined?(Zip::EntryCRCError) && e.instance_of?(Zip::EntryCRCError)
+            raise Unavailable, "the place-name database could not be built: the CGN CSV failed its checksum"
+          end
+
           raise Unavailable, "the place-name database could not be built: the NRCan data could not be read (#{e.class})"
         end
 
