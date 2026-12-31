@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.4](https://github.com/cloetzi/weather-canada-mcp/compare/v0.3.3...v0.3.4) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** update Ruby and runtime dependencies ([#70](https://github.com/cloetzi/weather-canada-mcp/issues/70)) ([8ed297a](https://github.com/cloetzi/weather-canada-mcp/commit/8ed297aa8c5739048ae841fb93e139ae1ddea47a))
+
 ## [0.3.3](https://github.com/cloetzi/weather-canada-mcp/compare/v0.3.2...v0.3.3) (2026-12-25)
 
 
