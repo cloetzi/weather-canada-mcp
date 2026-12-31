@@ -51,10 +51,11 @@ class GetClimateContextTest < Minitest::Test
 
   def test_asks_for_the_day_and_month_given
     _, _, requests = climate(**WHISTLER, date: "2027-11-15")
-    queries = requests.map(&:query)
+    daily = requests.select { |request| request.path.start_with?("/collections/ltce-") }.map(&:query)
+    normals = requests.map(&:query).find { |query| query["CLIMATE_IDENTIFIER"] == "1048898" }
 
-    assert_equal([%w[11 15]] * 3, queries.first(3).map { |query| query.values_at("LOCAL_MONTH", "LOCAL_DAY") })
-    assert_equal({ "CLIMATE_IDENTIFIER" => "1048898", "MONTH" => "11" }, queries.last.slice("CLIMATE_IDENTIFIER", "MONTH"))
+    assert_equal([%w[11 15]] * 3, daily.map { |query| query.values_at("LOCAL_MONTH", "LOCAL_DAY") })
+    assert_equal({ "CLIMATE_IDENTIFIER" => "1048898", "MONTH" => "11" }, normals&.slice("CLIMATE_IDENTIFIER", "MONTH"))
   end
 
   def test_today_is_the_local_day

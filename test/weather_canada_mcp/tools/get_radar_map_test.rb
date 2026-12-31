@@ -101,7 +101,7 @@ class GetRadarMapTest < Minitest::Test
 
       assert_equal(1, keys.count { |key| key.start_with?("radar-map:snow,") })
       assert_equal first, call.call.dig(:result, :content).last[:data]
-      assert_equal keys, app.image_cache.instance_variable_get(:@entries).keys
+      assert_equal keys.sort, app.image_cache.instance_variable_get(:@entries).keys.sort
     ensure
       app&.close
     end
@@ -119,7 +119,16 @@ class GetRadarMapTest < Minitest::Test
   def test_a_map_geomet_cannot_draw_is_an_error
     xml = '<?xml version="1.0"?><ServiceExceptionReport><ServiceException/></ServiceExceptionReport>'
     latest = FakeEccc.fixture("geomet/whistler/RADAR_1KM_RSNO_latest.json")
-    geomet = ->(request) { request.query["REQUEST"] == "GetMap" ? [200, { "content-type" => "text/xml" }, xml] : [200, {}, latest] }
+    coverage = FakeEccc.fixture_binary("geomet/whistler/RADAR_COVERAGE_RRAI.INV_20261115T1930Z.png")
+    geomet = lambda do |request|
+      if request.query["REQUEST"] != "GetMap"
+        [200, {}, latest]
+      elsif request.query["LAYERS"] == "RADAR_1KM_RSNO"
+        [200, { "content-type" => "text/xml" }, xml]
+      else
+        [200, { "content-type" => "image/png" }, coverage]
+      end
+    end
     result, error = radar(**WHISTLER, routes: { "/geomet" => geomet })
 
     assert error
